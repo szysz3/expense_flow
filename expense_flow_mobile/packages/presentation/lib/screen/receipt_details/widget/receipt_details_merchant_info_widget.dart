@@ -50,15 +50,11 @@ class ReceiptDetailsMerchantInfoWidget extends StatelessWidget {
               ),
             ),
           ),
-          onChanged: (value) {
-            context.read<ReceiptEditBloc>().add(
-                  ReceiptEditEvent.updateMerchant(
-                    Merchant(
-                      name: value,
-                      address: receipt.merchant.address,
-                    ),
-                  ),
-                );
+          onSubmitted: (value) {
+            _updateMerchant(context);
+          },
+          onEditingComplete: () {
+            _updateMerchant(context);
           },
         ),
         const SizedBox(height: 16),
@@ -78,15 +74,11 @@ class ReceiptDetailsMerchantInfoWidget extends StatelessWidget {
             ),
           ),
           maxLines: 1,
-          onChanged: (value) {
-            context.read<ReceiptEditBloc>().add(
-                  ReceiptEditEvent.updateMerchant(
-                    Merchant(
-                      name: receipt.merchant.name,
-                      address: value,
-                    ),
-                  ),
-                );
+          onSubmitted: (value) {
+            _updateMerchant(context);
+          },
+          onEditingComplete: () {
+            _updateMerchant(context);
           },
         ),
       ],
@@ -121,5 +113,16 @@ class ReceiptDetailsMerchantInfoWidget extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  void _updateMerchant(BuildContext context) {
+    context.read<ReceiptEditBloc>().add(
+          ReceiptEditEvent.updateMerchant(
+            Merchant(
+              name: merchantNameController.text,
+              address: merchantAddressController.text,
+            ),
+          ),
+        );
   }
 }
