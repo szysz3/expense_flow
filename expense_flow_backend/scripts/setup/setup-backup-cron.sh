@@ -13,10 +13,10 @@ fi
 
 chmod +x "$BACKUP_SCRIPT"
 
-# Get configuration from environment or use defaults
-BACKUP_NAS_USER="${BACKUP_NAS_USER:-backup}"
-BACKUP_NAS_HOST="${BACKUP_NAS_HOST:-nas.example}"
-BACKUP_NAS_PATH="${BACKUP_NAS_PATH:-/backups/expense_flow/}"
+# Get configuration from environment
+BACKUP_NAS_USER="${BACKUP_NAS_USER:?is not set (see scripts/backup.env.example)}"
+BACKUP_NAS_HOST="${BACKUP_NAS_HOST:?is not set (see scripts/backup.env.example)}"
+BACKUP_NAS_PATH="${BACKUP_NAS_PATH:?is not set (see scripts/backup.env.example)}"
 BACKUP_DEST="${BACKUP_NAS_USER}@${BACKUP_NAS_HOST}:${BACKUP_NAS_PATH}"
 
 (crontab -l 2>/dev/null | grep -v "$BACKUP_SCRIPT") | crontab -
@@ -33,7 +33,7 @@ echo "- Destination: $BACKUP_DEST"
 echo "- Log file: $HOME/expense_flow_backup.log"
 echo "- Runs daily at 1 AM"
 echo ""
-echo "Configuration (set these environment variables before running this script to customize):"
+echo "Configuration (taken from environment variables):"
 echo "  BACKUP_NAS_USER=$BACKUP_NAS_USER"
 echo "  BACKUP_NAS_HOST=$BACKUP_NAS_HOST"
 echo "  BACKUP_NAS_PATH=$BACKUP_NAS_PATH"
