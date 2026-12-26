@@ -1,4 +1,4 @@
-# <img src="https://github.com/user-attachments/assets/40f6c7b3-30d2-47df-8229-29fc836bf4e6" width="48" height="48"> expense_flow_backend
+# <img src="../expense_flow_mobile/assets/icon_app.png" width="48" height="48"> expense_flow_backend
 
 Python backend with FastAPI and SQLite (via SQLAlchemy).
 
